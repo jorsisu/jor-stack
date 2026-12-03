@@ -83,3 +83,17 @@ Do NOT close or modify the source ticket or spec.
 </local-ticket-template>
 
 Avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+
+### 6. Orchestrator handoff
+
+After the approved ticket files are written, return their private paths/links, the ready frontier, and a pasteable prompt in a fenced text block for a fresh, user-created orchestrator thread. This step outputs a prompt only: it does not launch threads or agents or authorize execution.
+
+Fill the prompt with the actual workspace, ticket directory, approved spec/source references (if any), and approved conversation context. Derive constraints from that project and its approved context; do not assume a batch, breakpoint, provider, or model.
+
+The prompt must instruct the orchestrator to:
+
+- Spawn a fresh worker for each ready ticket, within available capacity and existing authorization.
+- Give each fresh worker the full approved context, its assigned ticket, and applicable repository rules. Make private inputs accessible in the destination thread; ignored `.scratch/` files do not automatically transfer to new worktrees. Use accessible private paths or include the approved context in the prompt; keep it out of Git.
+- Respect blocking edges and start ready work within existing authorization. Coordinate file ownership and serialize overlapping mutations.
+- Preserve existing implementation, browser, server, Git, and external-write authorization limits. Keep `/jor-get-ready` investigation-only and require its implementation confirmation.
+- Report completed work, work awaiting verification, deferred work, blockers, and remaining work where applicable, using the project's existing tracking conventions.
