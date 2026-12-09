@@ -18,7 +18,7 @@ In Codex, replace `/` with `$`, or select the namespaced skill from the picker. 
 
 ## Skills and triggers
 
-**3 automatic, 21 manual.**
+**3 automatic, 23 manual.**
 
 | Trigger | Skills |
 | --- | --- |
@@ -28,11 +28,11 @@ In Codex, replace `/` with `$`, or select the namespaced skill from the picker. 
 | Manual — planning | `jor-mode`, `jor-get-ready`, `jor-restate`, `jor-reframe`, `jor-grill-me`, `jor-to-spec`, `jor-to-tickets` |
 | Manual — implementation | `jor-implement`, `jor-tdd`, `jor-bugfix`, `jor-design`, `jor-domain`, `jor-prototype` |
 | Manual — verification | `jor-browser-review`, `jor-review`, `jor-verify`, `jor-verify-maintain` |
-| Manual — delivery and explanation | `jor-pr`, `jor-retro`, `jor-handoff`, `jor-teach` |
+| Manual — delivery and explanation | `jor-pr`, `jor-retro`, `jor-handoff`, `jor-teach`, `jor-study-studio`, `jor-generative-ui` |
 
 Commands below use Cursor's `/jor-...` syntax. In Codex, use `$jor-...`, or `$jor-stack:jor-...` when the picker shows the plugin namespace. For example: `/jor-bugfix`, `$jor-bugfix`, or `$jor-stack:jor-bugfix`.
 
-`jor-writing-for-agents` can be selected automatically for agent guidance work. `jor-peer-review` runs automatically after `jor-implement` or `jor-bugfix` checks pass, and can also be requested explicitly. `jor-dr-stack` can be selected for stack consistency audit requests. These three allow implicit invocation in Cursor and Codex. The other 21 skills set `disable-model-invocation: true` for Cursor and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. A skill can read supporting instructions within the current task; implementation and bugfix follow the linked peer-review instructions before closeout. The user invokes other workflow steps.
+`jor-writing-for-agents` can be selected automatically for agent guidance work. `jor-peer-review` runs automatically after `jor-implement` or `jor-bugfix` checks pass, and can also be requested explicitly. `jor-dr-stack` can be selected for stack consistency audit requests. These three allow implicit invocation in Cursor and Codex. The other 23 skills set `disable-model-invocation: true` for Cursor and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. A skill can read supporting instructions within the current task; implementation and bugfix follow the linked peer-review instructions before closeout. The user invokes other workflow steps.
 
 Skill sources and exact upstream commits are in [UPSTREAM.md](UPSTREAM.md).
 
@@ -291,7 +291,7 @@ Maintenance runs on request. It is not required after every small change.
 
 ## Outside the main flow
 
-- **`/jor-dr-stack`** audits this stack after skill or workflow changes: skills, README, router, Mermaid, metadata, references, provenance, and packaging. Reports findings by default; fixes consistency issues when requested. It can be selected for audit requests or called explicitly, and adds no required workflow gate.
+- **`/jor-dr-stack`** audits this stack after skill or workflow changes: skills, README, router, Mermaid, metadata, references, provenance, packaging, and local `~/.agents/skills/` symlinks when present. Reports by default; fixes consistency issues when requested. It can be selected for audit requests or called explicitly, and adds no required workflow gate.
 - **`/jor-writing-for-agents`** creates, edits, reviews, or consolidates skills and agent instructions such as `AGENTS.md` and `CLAUDE.md`. It applies automatically to these requests and includes its own skill mechanics reference. This replaces the standalone `writing-for-agents` skill.
 - **`/jor-tdd`** guides test-first development: one failing test, then the smallest implementation that passes, at existing public or user-agreed seams. `jor-implement` reads it when the work calls for test-first development.
 - **`/jor-grill-me`** when you start from an idea instead of a ticket. It interviews you until every decision is settled.
@@ -300,6 +300,8 @@ Maintenance runs on request. It is not required after every small change.
 - **`/jor-design`** and **`/jor-domain`** while shaping code. `/jor-design` gives the vocabulary for module interfaces and seams. `/jor-domain` pushes logic into the right data structure instead of more `if` branches.
 - **`/jor-mode`** when you don't remember which skill fits.
 - **`/jor-teach`** when you want to really understand a change or subsystem.
+- **`/jor-study-studio`** when you want to turn course notes, technical passages, or thread concepts into an interactive HTML study widget or standalone Study Studio with examples, analogies, playgrounds, flashcards, and quizzes. Reads `jor-generative-ui` for self-contained HTML layout and theming.
+- **`/jor-generative-ui`** when you want a self-contained interactive HTML widget or standalone visual page (diagrams, charts, calculators, walkthroughs) with no external CDN or host dependency.
 
 ## Private working files
 
@@ -354,7 +356,7 @@ Browser workflows also need a supported Node.js LTS release, npm/npx, current st
    ```
 
 2. In Cursor's Command Palette, run **Developer: Reload Window**.
-3. Open **Customize** and confirm the 24 `jor-` skills, including `jor-peer-review` and `jor-dr-stack`, and the `chrome-devtools` MCP server are listed.
+3. Open **Customize** and confirm the 26 `jor-` skills, including `jor-peer-review` and `jor-dr-stack`, and the `chrome-devtools` MCP server are listed.
 
 If you already have a checkout, open a terminal at its root and run the block from `mkdir -p` onward. The commands stop if the install folder already exists. To replace an existing install, move only `~/.cursor/plugins/local/jor-stack` to a backup location outside `~/.cursor/plugins/local`, then run those export commands from the checkout containing the desired committed version. Keep the backup until the new install passes [verification](#after-install).
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Jor Study Studio"
+  short_description: "Turn notes into interactive HTML study guides"
+policy:
+  allow_implicit_invocation: false

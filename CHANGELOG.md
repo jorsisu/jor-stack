@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Added `jor-generative-ui` (manual-only, original): builds self-contained interactive HTML inline widgets (`<= 450px`) and standalone visual pages (diagrams, charts, calculators, walkthroughs) with host-aware semantic CSS tokens, light/dark fallbacks, responsive sizing, and zero external CDN or host dependencies.
+
+- Added `jor-study-studio` (migrated from standalone `study-studio`): reads `jor-generative-ui` to turn course notes, technical passages, or thread concepts into self-contained inline concept widgets or standalone HTML Study Studios with explanations, examples, natural analogies, interactive playgrounds, supporting tables, flashcards, and scenario quizzes.
+
+- Updated `jor-dr-stack` to check local `~/.agents/skills/` symlinks (and companion `~/.claude/skills/` and `~/.gemini/config/skills/` links when present) during packaging audits, reporting missing, broken, or stale `jor-*` links without modifying them during report-only audits.
+
+- `jor-to-tickets` adds step 6 (`Orchestrator handoff`): returns private ticket paths, the ready frontier, and a pasteable prompt for a fresh user-created orchestrator thread while keeping execution and `/jor-get-ready` authorization boundaries intact.
+
 - `jor-get-ready` makes step 4 an explicit gate before step 5: when product, behavior, or scope decisions cannot be settled from code and design, stop to follow `jor-grill-me` and interview the user until settled instead of bundling unresolved decisions into the proposal. Skips the interview (and lists unresolved decisions in step 5) only when the user explicitly asks for a single-turn provisional proposal without questions.
 
 - Added `jor-reframe`, adapted from pstack `reframe`: teaches the expert words for what you're building, borrows terms from neighboring fields, and rewrites your description with them. Asks for 5 to 8 terms, marks sources unverified when the session can't open links, and stops before `/jor-grill-me` or `/jor-to-spec`.

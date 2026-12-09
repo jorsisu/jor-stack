@@ -1,0 +1,5 @@
+interface:
+  display_name: "Jor Generative UI"
+  short_description: "Build self-contained interactive HTML widgets and artifacts"
+policy:
+  allow_implicit_invocation: false

@@ -42,7 +42,7 @@ If the user wants to check that you understood them, suggest **`/jor-restate`** 
 
 ## Outside the main flow
 
-- **`/jor-dr-stack`**: audit consistency across jor-stack skills, README, router, Mermaid, metadata, references, provenance, and packaging after stack changes. Reports by default; applies consistency fixes when requested. Can be selected for audit requests or called explicitly; not a required task-to-PR step.
+- **`/jor-dr-stack`**: audit consistency across jor-stack skills, README, router, Mermaid, metadata, references, provenance, packaging, and local `~/.agents/skills/` symlinks when present after stack changes. Reports by default; applies consistency fixes when requested. Can be selected for audit requests or called explicitly; not a required task-to-PR step.
 - **`/jor-writing-for-agents`**: automatically applies when creating, editing, reviewing, or consolidating skills and agent instruction files such as `AGENTS.md` and `CLAUDE.md`. Use it to apply accepted guidance changes from `/jor-retro`.
 - **`/jor-tdd`**: test-first development at existing public or user-agreed seams, one failing test then the smallest implementation that passes. `jor-implement` reads it for test-first work.
 - **`/jor-grill-me`**: a relentless interview that sharpens an idea, plan, or design. Use it when you start from an idea rather than a ticket. It writes no files. When decisions are unclear, `jor-get-ready` reads `../jor-grill-me/SKILL.md` and follows it.
@@ -51,6 +51,8 @@ If the user wants to check that you understood them, suggest **`/jor-restate`** 
 - **`/jor-design`**: deep-module vocabulary (module, interface, depth, seam, adapter, leverage, locality) for shaping a module's interface while you shape code.
 - **`/jor-domain`**: encode the domain in a data structure (state machine, discriminated union, registry) instead of scattered conditionals, while you shape code.
 - **`/jor-teach`**: explain a body of work plainly so the user actually understands it.
+- **`/jor-study-studio`**: turn course notes, technical passages, or thread concepts into interactive HTML study widgets or standalone Study Studios with examples, analogies, playgrounds, flashcards, and quizzes. Reads `../jor-generative-ui/SKILL.md`.
+- **`/jor-generative-ui`**: build self-contained interactive HTML widgets or standalone visual pages (diagrams, charts, calculators, walkthroughs) with no external CDN or host dependency.
 - **`/jor-verify-maintain`**: keep the `verify-<project>` skill and its feature map honest. Recommend the user run it on demand or after UI-heavy sprints. It looks in `.agents/skills/verify-*/`, then `.cursor/skills/verify-*/`.
 - **`/jor-mode`**: this router.
 
