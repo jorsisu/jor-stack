@@ -10,7 +10,7 @@ In Codex, use `$jor-...` for these commands, or `$jor-stack:jor-...` when the sk
 
 # Generative UI
 
-Create self-contained, interactive `.html` artifacts (inline widgets or standalone pages) that communicate complex ideas, data, or workflows better than static text. Output works in any modern browser and adapts automatically across light and dark modes (both OS `prefers-color-scheme` and host `.light`/`.dark` theme classes).
+Create self-contained, interactive `.html` artifacts (inline widgets or standalone pages) that communicate complex ideas, data, or workflows better than static text. Output works in any modern browser and adapts automatically when embedded in hosts that inject theme CSS variables.
 
 ## Workflow
 
@@ -27,70 +27,38 @@ Create self-contained, interactive `.html` artifacts (inline widgets or standalo
 ## Theming and Styling
 
 - **Zero external dependencies:** Use inline CSS (flexbox, grid, custom properties) instead of loading external Tailwind or charting CDNs so the artifact works offline and under strict CSP.
-- **Built-in theme tokens (Paper, Glass, Stone, Sodium, Lichen, Patina, Moss, Graphite, Carbon):** Use `color-scheme: light dark` and `light-dark()` on `:root` so surfaces, text, controls, and charts adapt automatically to OS preference and host `.light`/`.dark` classes without overriding host CSS variables (such as `--background` or `--foreground`) or referencing `--vscode-*`/`--app-*`:
+- **Default theme (host-aware semantic tokens with standalone `light-dark()` fallbacks):** Read optional host CSS variables (`--background`, `--content`, `--card`, `--border`, `--card-border`, `--foreground`, `--muted-foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--accent`, `--link`, `--success`, `--warning`, `--error`, `--chart-1` through `--chart-6`) through local `--ui-*` aliases so the artifact matches a theming host when present and falls back cleanly in a standalone browser:
 
   ```css
   :root {
     color-scheme: light dark;
-    /* Surfaces & borders */
-    --ui-bg: light-dark(#F8F7F4, #121314);           /* Paper 50 / Carbon 900 */
-    --ui-surface: light-dark(#F2F0EB, #1E2022);      /* Paper 100 / Graphite 800 */
-    --ui-surface-alt: light-dark(#E4EAE8, #263632);  /* Glass 100 / Moss 800 */
-    --ui-border: light-dark(#D3D0C9, #3D3D3C);       /* Paper 200 / Neutral 700 */
-    --ui-border-strong: light-dark(#B4B0A7, #535758);/* Paper 300 / Glass 700 */
-    /* Text */
-    --ui-fg: light-dark(#121314, #F2F0EB);           /* Carbon 900 / Paper 100 */
-    --ui-muted: light-dark(#5C5B56, #B4B0A7);        /* Neutral 600 / Neutral 300 */
-    /* Brand & controls */
-    --ui-primary: light-dark(#345E50, #7B968D);      /* Patina 500 / Lichen 300 */
-    --ui-primary-fg: light-dark(#F8F7F4, #121314);   /* Paper 50 / Carbon 900 */
-    --ui-secondary: light-dark(#CDD8D6, #2A423B);    /* Glass 300 / Moss 700 */
-    --ui-secondary-fg: light-dark(#121314, #F2F0EB); /* Carbon 900 / Paper 100 */
-    --ui-accent: #F28C28;                            /* Sodium 500 */
-    --ui-accent-fg: #121314;                         /* Carbon 900 */
-    --ui-link: light-dark(#2F4F45, #A4B7B0);         /* Patina 600 / Lichen 200 */
-    /* Status */
-    --ui-success: light-dark(#345E50, #7B968D);      /* Patina 500 / Lichen 300 */
-    --ui-success-bg: light-dark(#E7ECEA, #222B2A);   /* Lichen 50 / Moss 900 */
-    --ui-warning: light-dark(#935B25, #F3983E);      /* Sodium 800 / Sodium 400 */
-    --ui-warning-bg: light-dark(#FDEEDF, #302216);   /* Sodium 50 / dark amber */
-    --ui-error: light-dark(#B43C2E, #E86F5E);        /* Harmonized rust / coral */
-    --ui-error-bg: light-dark(#FDECE9, #2E1A18);
-    /* Charts */
-    --ui-chart-1: light-dark(#345E50, #7B968D);      /* Patina / Lichen */
-    --ui-chart-2: #F28C28;                           /* Sodium 500 */
-    --ui-chart-3: light-dark(#7B968D, #CDD8D6);      /* Lichen / Glass */
-    --ui-chart-4: light-dark(#535758, #F5A95E);      /* Glass 700 / Sodium 300 */
-    --ui-chart-5: light-dark(#B26C26, #A4B7B0);      /* Sodium 700 / Lichen 200 */
-    --ui-chart-6: #9A958A;                           /* Stone 400 */
-    /* Stratified architecture / depth layers (surface -> deep) */
-    --ui-layer-1: #F2F0EB;                           /* Paper 100 (use #121314 text) */
-    --ui-layer-2: #B4B0A7;                           /* Stone 300 (use #121314 text) */
-    --ui-layer-3: #CDD8D6;                           /* Glass 300 (use #121314 text) */
-    --ui-layer-4: #52766A;                           /* Lichen 400 (use #F8F7F4 text) */
-    --ui-layer-5: #2A423B;                           /* Moss 700 (use #F2F0EB text) */
-    /* Typography & geometry */
-    --ui-font-display: Georgia, "Iowan Old Style", "Times New Roman", serif;
-    --ui-font-sans: system-ui, -apple-system, sans-serif;
+    --ui-bg: var(--background, light-dark(#ffffff, #0f172a));
+    --ui-surface: var(--card, light-dark(#f8fafc, #1e293b));
+    --ui-border: var(--card-border, var(--border, light-dark(#e2e8f0, #334155)));
+    --ui-fg: var(--foreground, light-dark(#0f172a, #f8fafc));
+    --ui-muted: var(--muted-foreground, light-dark(#475569, #94a3b8));
+    --ui-primary: var(--primary, light-dark(#2563eb, #60a5fa));
+    --ui-primary-fg: var(--primary-foreground, light-dark(#ffffff, #0f172a));
+    --ui-secondary: var(--secondary, light-dark(#e2e8f0, #334155));
+    --ui-accent: var(--accent, light-dark(#0e7490, #22d3ee));
+    --ui-link: var(--link, light-dark(#2563eb, #60a5fa));
+    --ui-success: var(--success, light-dark(#15803d, #4ade80));
+    --ui-warning: var(--warning, light-dark(#b45309, #fbbf24));
+    --ui-error: var(--error, light-dark(#dc2626, #f87171));
+    --ui-chart-1: var(--chart-1, light-dark(#2563eb, #60a5fa));
+    --ui-chart-2: var(--chart-2, light-dark(#0e7490, #22d3ee));
+    --ui-chart-3: var(--chart-3, light-dark(#7c3aed, #a78bfa));
+    --ui-font-sans: "Inter", "Google Sans", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
     --ui-font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
-    --ui-radius-sm: 2px;
-    --ui-radius: 4px;
     accent-color: var(--ui-primary);
   }
   :root.light { color-scheme: light; }
   :root.dark  { color-scheme: dark; }
   ```
 
-- **Full palette ramps (when extra tints or shades are needed):**
-  - **Neutral (Paper / Stone / Graphite / Carbon):** `50` `#F8F7F4`, `100` `#F2F0EB` (Paper), `200` `#D3D0C9`, `300` `#B4B0A7`, `400` `#9A958A` (Stone), `500` `#7B7870`, `600` `#5C5B56`, `700` `#3D3D3C`, `800` `#1E2022` (Graphite), `900` `#121314` (Carbon).
-  - **Glass:** `50` `#F0F3F3`, `100` `#E4EAE8`, `200` `#D7E0DE`, `300` `#CDD8D6` (Glass), `400` `#AAB3B2`, `500` `#8B9292`, `600` `#6D7373`, `700` `#535758`, `800` `#3E4142`, `900` `#303234`.
-  - **Sodium:** `50` `#FDEEDF`, `100` `#FBDDBF`, `200` `#F9C693`, `300` `#F5A95E`, `400` `#F3983E`, `500` `#F28C28` (Sodium), `600` `#D27C27`, `700` `#B26C26`, `800` `#935B25`, `900` `#734B24`.
-  - **Botanical (Lichen / Patina / Moss):** `50` `#E7ECEA`, `100` `#CCD7D3`, `200` `#A4B7B0`, `300` `#7B968D` (Lichen), `400` `#52766A`, `500` `#345E50` (Patina), `600` `#2F4F45`, `700` `#2A423B` (Moss), `800` `#263632`, `900` `#222B2A`.
-- **Visual language & signal discipline:**
-  - **Sodium (`#F28C28`) is sparse signal, never wallpaper:** Reserve `--ui-accent` strictly for the active trace, selected path, focal node, or critical highlight (paired with Carbon `#121314` text). Keep surrounding fields and inactive elements calm in Neutral, Glass, and Botanical tones so the active path pops immediately.
-  - **Typography pairing:** Use `--ui-font-display` (editorial serif) for titles and section headings, `--ui-font-sans` for brief explanations, and `--ui-font-mono` with `font-variant-numeric: tabular-nums` for numbered index badges (`01 SYSTEMS`, `L0 · WHOLE`), node/entity chips, coordinates, code, and live metrics. Keep `12px` as the minimum text size everywhere, including badges and SVG `<text>` labels.
-  - **Architectural geometry:** Prefer crisp `1px` borders (`--ui-border`), tight radii (`--ui-radius-sm` / `--ui-radius`, `2px–4px`), flat stepped surfaces, subtle grid/matrix or node-edge structure, and high-contrast micro-chips (Carbon/Paper neutral chips for entities, Sodium/Carbon chip for the single focal element). Avoid blurry drop shadows, neon glows, and decorative gradients.
-  - **Stratified depth & zoom progressions:** For layered systems, abstraction stacks, or multi-zoom diagrams (`L0` → `L5`), step smoothly across `--ui-layer-1` through `--ui-layer-5` (Paper → Stone → Glass → Lichen → Moss) rather than assigning unrelated rainbow colors.
+- **Opt-in theme — `Paper & Sodium` (only when requested):** Do not apply this theme by default. When the user explicitly asks for the **Paper & Sodium** theme (or names Paper, Sodium, Patina, Lichen, Moss, or Carbon), read [references/paper-sodium-theme.md](references/paper-sodium-theme.md) and apply its palette tokens and visual language instead of the default theme above.
+- Never overwrite host token names (such as `--background` or `--foreground`) directly on `:root`, and never reference host-internal `--vscode-*` or `--app-*` variables.
+- Keep `12px` as the minimum text size everywhere, including badges and SVG `<text>` labels. Use `--ui-font-sans` (`Inter` / `Google Sans` / `Helvetica Neue` / `Helvetica` / `system-ui`) for headings and body text, and `--ui-font-mono` with `font-variant-numeric: tabular-nums` for code, indices, and live numeric readouts.
 - **Canvas theme sync:** Because `getComputedStyle(document.documentElement).getPropertyValue(...)` returns the raw `light-dark(...)` string (which `CanvasRenderingContext2D` ignores), resolve `--ui-*` tokens for `<canvas>` through a real CSS color property on a DOM probe element (for example, `probe.style.color = 'var(--ui-primary)'; getComputedStyle(probe).color`) or `@property` with `syntax: '<color>'`. Redraw without resetting interactive state on `matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw)`, a `MutationObserver` watching `document.documentElement` (`attributeFilter: ['class']`), and `window.addEventListener('themechange', draw)`.
 
 ## Layout and Sizing Rules
@@ -110,7 +78,7 @@ Create self-contained, interactive `.html` artifacts (inline widgets or standalo
 ## Verification Checklist
 
 - Single self-contained `.html` file with `<meta name="color-scheme" content="light dark">`, inline CSS/JS, and zero external CDN dependencies.
-- Uses the built-in `--ui-*` palette tokens (`light-dark()` + `:root.light`/`:root.dark`), keeping accessible contrast across both themes and without overriding host token names on `:root`.
+- Uses the default host-aware `--ui-*` tokens (or [references/paper-sodium-theme.md](references/paper-sodium-theme.md) only when explicitly requested), keeping accessible contrast across both themes and without overriding host token names on `:root`.
 - Minimum font size is `>= 12px` everywhere, including SVG labels and badges.
 - Inline widgets stay `<= 450px` tall on desktop and `360px` mobile, avoid viewport-height sizing (`100vh` / `height: 100%`) and nested vertical scroll boxes, and omit `height` on `<agent-embed>`.
 - Output location respects host artifact conventions or `.scratch/` (locally excluded when inside a Git repo), and all interactive controls have working listeners that update DOM state cleanly.
