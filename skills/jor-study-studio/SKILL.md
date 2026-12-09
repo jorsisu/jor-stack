@@ -24,13 +24,13 @@ Transform technical notes and explanations into active-learning HTML artifacts t
 ## Mode 1: Inline Concept Widget
 
 - Write a concise, structured explanation in chat (key concepts, edge cases, practical takeaway).
-- Create one self-contained `.html` file following [../jor-generative-ui/SKILL.md](../jor-generative-ui/SKILL.md) (save in the host's user-facing artifact directory when available, otherwise `.scratch/study-studio/<slug>.html` after ensuring `.scratch/` is locally excluded via `git rev-parse --git-path info/exclude`). Embed inline with `<agent-embed src="file:///..."></agent-embed>` only when the host supports inline embeds; otherwise provide a clickable `file://` link.
+- Create one self-contained `.html` file following [../jor-generative-ui/SKILL.md](../jor-generative-ui/SKILL.md) (save in the host's user-facing artifact directory when available, otherwise `.scratch/study-studio/<slug>.html`—ensuring `.scratch/` is locally excluded via `git rev-parse --git-path info/exclude` when inside a Git repository). Embed inline with `<agent-embed src="file:///..."></agent-embed>` only when the host supports inline embeds; otherwise provide a clickable `file://` link.
 - Keep height `<= 450px` on both desktop and mobile (`360px` wide) with at most **one compact control row**, transparent `<body>` when embedded, no outer card wrapper, no viewport-height sizing (`100vh`/`height: 100%`), and no nested scroll boxes.
 - Make the widget focus on the passage's core mechanism: e.g., scenario/state pills (`Fits`, `Edge 1`, `Edge 2`, `Mitigation`), a toggleable comparison, or a live breakdown bar.
 
 ## Mode 2: Standalone Study Studio
 
-- Create a full-page self-contained `.html` file following [../jor-generative-ui/SKILL.md](../jor-generative-ui/SKILL.md) (artifact directory when available, otherwise Git-excluded `.scratch/study-studio/<slug>.html`). Do **not** embed inline; link to it in chat so the user opens it in a side pane or browser.
+- Create a full-page self-contained `.html` file following [../jor-generative-ui/SKILL.md](../jor-generative-ui/SKILL.md) (artifact directory when available, otherwise `.scratch/study-studio/<slug>.html`, locally excluded from Git when inside a repo). Do **not** embed inline; link to it in chat so the user opens it in a side pane or browser.
 - Use solid `var(--ui-bg)` surface styling, bordered `var(--ui-surface)` panels, and a horizontally scrollable (`overflow-x: auto; white-space: nowrap`) tab strip.
 - Include these sections:
   1. **Header + Mastery Pill**: Title, one-line scope, and live counters (`Cards: X/N | Quiz: Y/M`).
@@ -52,11 +52,11 @@ Transform technical notes and explanations into active-learning HTML artifacts t
 
 ## Verification Checklist
 
-- Self-contained `.html` file with inline CSS/JS (no external CDN dependency) and host-aware `--ui-*` semantic theme variables with light/dark fallbacks, without overriding host tokens directly on `:root`.
+- Self-contained `.html` file with `<meta name="color-scheme" content="light dark">`, inline CSS/JS (no external CDN dependency), and the `--ui-*` semantic theme variables from [../jor-generative-ui/SKILL.md](../jor-generative-ui/SKILL.md) supporting light/dark modes without overriding host tokens directly on `:root`.
 - Minimum text size is `12px` everywhere, including SVG labels and badges.
 - Placement and output path match mode and host (inline `<agent-embed>` without `height` only when supported and `<= 450px`; clickable `file://` link for standalone Study Studios or non-embed hosts; `.scratch/` excluded locally before writing inside a repo).
 - All interactive tabs, sliders, inputs, flashcards, and quiz buttons have working event listeners and update DOM state cleanly.
 
 ## Iterating on This Skill
 
-When the user requests a new study pattern (e.g., spaced-repetition ratings, Feynman "explain it back" prompts, or fill-in-the-blank code exercises), update this `SKILL.md` directly in the jor-stack source repository so future threads inherit the new behavior.
+Apply a user's request for a new study pattern (e.g., spaced-repetition ratings, Feynman "explain it back" prompts, or fill-in-the-blank code exercises) to the current study artifact only. Update this `SKILL.md` only when the user explicitly asks to change the skill itself, and edit only in the `jor-stack` source repository following [../jor-writing-for-agents/SKILL.md](../jor-writing-for-agents/SKILL.md)—never edit an installed plugin cache.

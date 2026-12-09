@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Added `jor-generative-ui` (manual-only, original): builds self-contained interactive HTML inline widgets (`<= 450px`) and standalone visual pages (diagrams, charts, calculators, walkthroughs) with host-aware semantic CSS tokens, light/dark fallbacks, responsive sizing, and zero external CDN or host dependencies.
+- Added `jor-generative-ui` (manual-only, original): builds self-contained interactive HTML inline widgets (`<= 450px`) and standalone visual pages (diagrams, charts, calculators, walkthroughs) with a built-in Paper/Glass/Stone/Sodium/Lichen/Patina/Moss/Graphite/Carbon `light-dark()` CSS token theme, responsive sizing, and zero external CDN or host dependencies.
 
 - Added `jor-study-studio` (migrated from standalone `study-studio`): reads `jor-generative-ui` to turn course notes, technical passages, or thread concepts into self-contained inline concept widgets or standalone HTML Study Studios with explanations, examples, natural analogies, interactive playgrounds, supporting tables, flashcards, and scenario quizzes.
 
