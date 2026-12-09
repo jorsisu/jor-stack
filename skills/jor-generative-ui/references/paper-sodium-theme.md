@@ -11,16 +11,24 @@ Include `<meta name="color-scheme" content="light dark">` in `<head>`. Never ove
   color-scheme: light dark;
   /* Surfaces & borders */
   --ui-bg: light-dark(#F8F7F4, #121314);           /* Paper 50 / Carbon 900 */
+  --ui-content: light-dark(#F8F7F4, #121314);      /* Paper 50 / Carbon 900 */
   --ui-surface: light-dark(#F2F0EB, #1E2022);      /* Paper 100 / Graphite 800 */
+  --ui-surface-subtle: light-dark(#F8F7F4, #181A1C);/* Paper 50 / deep charcoal */
+  --ui-sidebar: light-dark(#F2F0EB, #121314);      /* Paper 100 / Carbon 900 */
   --ui-surface-alt: light-dark(#E4EAE8, #263632);  /* Glass 100 / Moss 800 */
+  --ui-card-border: light-dark(#D3D0C9, #3D3D3C);  /* Paper 200 / Neutral 700 */
   --ui-border: light-dark(#D3D0C9, #3D3D3C);       /* Paper 200 / Neutral 700 */
   --ui-border-strong: light-dark(#B4B0A7, #535758);/* Paper 300 / Glass 700 */
   /* Text */
   --ui-fg: light-dark(#121314, #F2F0EB);           /* Carbon 900 / Paper 100 */
   --ui-muted: light-dark(#5C5B56, #B4B0A7);        /* Neutral 600 / Neutral 300 */
+  --ui-placeholder: light-dark(#5C5B56, #9A958A);  /* Neutral 600 / Stone 400 */
+  --ui-code-fg: light-dark(#121314, #F2F0EB);      /* Carbon 900 / Paper 100 */
   /* Brand & controls */
   --ui-primary: light-dark(#345E50, #7B968D);      /* Patina 500 / Lichen 300 */
   --ui-primary-fg: light-dark(#F8F7F4, #121314);   /* Paper 50 / Carbon 900 */
+  --ui-primary-soft: light-dark(#E7ECEA, #263632); /* Lichen 50 / Moss 800 */
+  --ui-primary-soft-fg: light-dark(#2F4F45, #CCD7D3);/* Patina 600 / Lichen 100 */
   --ui-secondary: light-dark(#CDD8D6, #2A423B);    /* Glass 300 / Moss 700 */
   --ui-secondary-fg: light-dark(#121314, #F2F0EB); /* Carbon 900 / Paper 100 */
   --ui-accent: #F28C28;                            /* Sodium 500 */
@@ -33,6 +41,8 @@ Include `<meta name="color-scheme" content="light dark">` in `<head>`. Never ove
   --ui-warning-bg: light-dark(#FDEEDF, #302216);   /* Sodium 50 / dark amber */
   --ui-error: light-dark(#B43C2E, #E86F5E);        /* Harmonized rust / coral */
   --ui-error-bg: light-dark(#FDECE9, #2E1A18);
+  --ui-callout-bg: light-dark(#FDEEDF, #302216);   /* Sodium 50 / dark amber */
+  --ui-callout-border: light-dark(#B26C26, #935B25);/* Sodium 700 / Sodium 800 */
   /* Charts */
   --ui-chart-1: light-dark(#345E50, #7B968D);      /* Patina / Lichen */
   --ui-chart-2: #F28C28;                           /* Sodium 500 */
@@ -52,6 +62,9 @@ Include `<meta name="color-scheme" content="light dark">` in `<head>`. Never ove
   --ui-font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
   --ui-radius-sm: 2px;
   --ui-radius: 4px;
+  --ui-radius-card: 4px;
+  --ui-radius-control: 4px;
+  --ui-radius-pill: 4px;
   accent-color: var(--ui-primary);
 }
 :root.light { color-scheme: light; }
